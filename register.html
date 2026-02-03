@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Guidance and Counseling Portal</title>
+    <meta name="description" content="Register for the Guidance and Counseling Portal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <main class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-left">
+                <h1 class="hero-title">Guidance and Counseling</h1>
+                <div class="hero-image-wrapper">
+                    <!-- Reusing existing image -->
+                    <img src="assets/home.png" alt="Illustration of a counseling session" class="hero-image">
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="login-card">
+                    <form class="login-form" id="registerForm">
+                        <h2 class="form-title">Create Account</h2>
+
+                        <!-- Role Selection -->
+                        <div class="role-selection">
+                            <label for="userRole" class="role-label">Register as *</label>
+                            <div class="form-group">
+                                <select id="userRole" name="userRole" class="role-select" required>
+                                    <option value="" disabled selected>Select your role</option>
+                                    <option value="student">Student</option>
+                                    <option value="counselor">Counselor</option>
+                                    <option value="admin">Admin</option>
+                                </select>
+                            </div>
+                            <small class="role-error" id="role-error">Please select a user role.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="username" class="sr-only">Username</label>
+                            <input type="text" id="username" placeholder="Username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" id="email" placeholder="Email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="sr-only">Password</label>
+                            <input type="password" id="password" placeholder="Password" required minlength="6">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password" class="sr-only">Confirm Password</label>
+                            <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                            <small class="error-message" id="password-error">Passwords do not match</small>
+                        </div>
+
+                        <button type="submit" class="btn-login">Register</button>
+
+                        <a href="index.html" class="auth-link">Already have an account? Login here</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer / Profile Section -->
+    <footer class="profile-section">
+        <div class="container profile-container">
+            <div class="profile-card">
+                <div class="avatar-wrapper">
+                    <img src="assets/avatar.png" alt="Rizalyn Denoy" class="avatar">
+                </div>
+                <div class="profile-info">
+                    <h2 class="profile-name">Rizalyn Denoy</h2>
+                    <div class="profile-tags">
+                        <span class="tag">Counsellor</span>
+                        <span class="tag">Advisor</span>
+                    </div>
+                    <p class="profile-tagline">Here to guide you every step of the way.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">
+                <!-- Using a simple checkmark character, or could use an SVG icon -->
+                ✓
+            </div>
+            <h3 class="modal-title">Success!</h3>
+            <p class="modal-message">Successfully registered! Please log in.</p>
+            <a href="index.html" class="btn-modal">Proceed to Login</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const registerForm = document.getElementById('registerForm');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirm-password');
+            const passwordError = document.getElementById('password-error');
+            const submitButton = registerForm.querySelector('button[type="submit"]');
+            const successModal = document.getElementById('successModal');
+
+            // Real-time validation or on submit
+            function validatePassword() {
+                if (confirmPasswordInput.value && passwordInput.value !== confirmPasswordInput.value) {
+                    passwordError.style.display = 'block';
+                    confirmPasswordInput.setCustomValidity("Passwords do not match");
+                } else {
+                    passwordError.style.display = 'none';
+                    confirmPasswordInput.setCustomValidity("");
+                }
+            }
+
+            confirmPasswordInput.addEventListener('input', validatePassword);
+            passwordInput.addEventListener('input', validatePassword);
+
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                validatePassword();
+
+                const roleSelect = document.getElementById('userRole');
+                const roleError = document.getElementById('role-error');
+
+                if (!roleSelect.value) {
+                    roleError.style.display = 'block';
+                    roleSelect.focus();
+                    return;
+                } else {
+                    roleError.style.display = 'none';
+                }
+
+                if (registerForm.checkValidity()) {
+                    // Simulate registration
+                    const originalText = submitButton.textContent;
+                    submitButton.textContent = 'Registering...';
+                    submitButton.disabled = true;
+
+                    setTimeout(() => {
+                        // Reset button state
+                        submitButton.textContent = originalText;
+                        submitButton.disabled = false;
+
+                        // Show modal
+                        successModal.classList.add('active');
+                    }, 1000); // Simulated delay
+                }
+            });
+
+            // Clear role error when a role is selected
+            document.getElementById('userRole').addEventListener('change', () => {
+                document.getElementById('role-error').style.display = 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>
